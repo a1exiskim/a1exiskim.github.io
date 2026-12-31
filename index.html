@@ -620,15 +620,11 @@
            SECTION 5: MISCELLANEOUS (Goodreads + Letterboxd + Beli)
            ===================================================== -->
       <section id="section-misc" class="book-section hidden view-panel">
-        <!-- Header matching Reference Screenshot 4 -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <div class="flex items-center gap-2.5">
-              <span class="w-3 h-3 rounded-full bg-navy inline-block"></span>
-              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111111]">miscellaneous shelf</h2>
-            </div>
-            <p class="text-sm italic text-gray-500 mt-1.5">
-              read, watch &amp; eat well.
+            <h2 class="section-wide-title text-3xl sm:text-5xl text-navy uppercase">MISCELLANEOUS</h2>
+            <p class="mt-1.5 font-hand text-2xl sm:text-3xl text-gray-500">
+              read, watch, and eat well.
             </p>
           </div>
 
@@ -663,22 +659,17 @@
 
         <!-- PLATFORM A: GOODREADS SHELF (Matches Screenshot 4) -->
         <div id="misc-goodreads" class="misc-panel">
-          <!-- Status Filter Dots: ● to read  ● reading  ● read -->
           <div class="flex flex-wrap items-center gap-6 py-3 mb-2 text-sm">
-            <button onclick="filterGoodreads('to-read')" data-gr-filter="to-read" class="gr-filter-btn flex items-center gap-2 text-gray-400 hover:text-gray-800 transition">
-              <span class="w-2.5 h-2.5 rounded-full bg-gray-300 indicator-dot"></span>
-              <span>to read</span>
-            </button>
-            <button onclick="filterGoodreads('reading')" data-gr-filter="reading" class="gr-filter-btn flex items-center gap-2 text-gray-400 hover:text-gray-800 transition">
-              <span class="w-2.5 h-2.5 rounded-full bg-gray-300 indicator-dot"></span>
-              <span>reading</span>
-            </button>
-            <button onclick="filterGoodreads('read')" data-gr-filter="read" class="gr-filter-btn flex items-center gap-2 font-semibold text-[#111111] transition">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 indicator-dot"></span>
+            <button onclick="filterGoodreads('read')" data-gr-filter="read" class="gr-filter-btn font-semibold text-[#111111] transition">
               <span>read</span>
             </button>
-            <button onclick="filterGoodreads('all')" data-gr-filter="all" class="gr-filter-btn flex items-center gap-2 text-gray-400 hover:text-gray-800 transition">
-              <span class="w-2.5 h-2.5 rounded-full bg-gray-300 indicator-dot"></span>
+            <button onclick="filterGoodreads('reading')" data-gr-filter="reading" class="gr-filter-btn text-gray-400 hover:text-gray-800 transition">
+              <span>reading</span>
+            </button>
+            <button onclick="filterGoodreads('to-read')" data-gr-filter="to-read" class="gr-filter-btn text-gray-400 hover:text-gray-800 transition">
+              <span>to read</span>
+            </button>
+            <button onclick="filterGoodreads('all')" data-gr-filter="all" class="gr-filter-btn text-gray-400 hover:text-gray-800 transition">
               <span>all</span>
             </button>
           </div>
@@ -1186,10 +1177,11 @@
 
         const cover = card.firstElementChild;
         const coverImage = document.createElement('img');
-        coverImage.className = 'absolute inset-0 hidden h-full w-full object-cover';
+        coverImage.className = 'absolute inset-0 h-full w-full object-cover';
+        coverImage.style.display = 'none';
         coverImage.alt = `${book.title} cover`;
         coverImage.loading = 'lazy';
-        coverImage.addEventListener('load', () => coverImage.classList.remove('hidden'), { once: true });
+        coverImage.addEventListener('load', () => { coverImage.style.display = 'block'; }, { once: true });
         coverImage.addEventListener('error', () => coverImage.remove(), { once: true });
         cover.appendChild(coverImage);
         grid.appendChild(card);
@@ -1204,17 +1196,12 @@
 
     function filterGoodreads(status) {
       document.querySelectorAll('.gr-filter-btn').forEach((btn) => {
-        const dot = btn.querySelector('.indicator-dot');
         if (btn.dataset.grFilter === status) {
           btn.classList.remove('text-gray-400');
           btn.classList.add('font-semibold', 'text-[#111111]');
-          dot.classList.remove('bg-gray-300');
-          dot.classList.add('bg-emerald-400');
         } else {
           btn.classList.add('text-gray-400');
           btn.classList.remove('font-semibold', 'text-[#111111]');
-          dot.classList.add('bg-gray-300');
-          dot.classList.remove('bg-emerald-400');
         }
       });
       renderGoodreads(status);
