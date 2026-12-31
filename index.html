@@ -183,7 +183,6 @@
 
     .catalog-card {
       position: relative;
-      overflow: hidden;
       background-color: #fffefa;
       background-image: repeating-linear-gradient(
         to bottom,
@@ -209,6 +208,7 @@
     .catalog-card-content {
       position: relative;
       z-index: 1;
+      min-height: 15rem;
       padding-left: 1.5rem;
     }
 
@@ -528,62 +528,62 @@
         </div>
 
         <div id="projects-list" class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <article class="catalog-card aspect-[5/3] min-h-[16rem] rounded-sm p-5 sm:p-6">
+          <article class="catalog-card aspect-[5/3] min-h-[18rem] rounded-sm p-5 sm:p-6">
             <div class="catalog-card-content flex h-full flex-col">
               <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 01 · DATA</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">DataMap</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">A platform for exploring datasets, visualizing their structure, and managing metadata across data sources.</p>
               <div class="mt-auto flex flex-wrap gap-2 pt-4">
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">Data visualization</span>
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">Metadata</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Data visualization</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Metadata</span>
               </div>
             </div>
           </article>
 
-          <article class="catalog-card aspect-[5/3] min-h-[16rem] rounded-sm p-5 sm:p-6">
+          <article class="catalog-card aspect-[5/3] min-h-[18rem] rounded-sm p-5 sm:p-6">
             <div class="catalog-card-content flex h-full flex-col">
               <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 02 · HEALTH</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">Drug Vault</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">A pharmaceutical data dashboard powered by the OpenFDA API.</p>
               <div class="mt-auto flex flex-wrap gap-2 pt-4">
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">OpenFDA API</span>
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">Data dashboard</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">OpenFDA API</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Data dashboard</span>
               </div>
             </div>
           </article>
 
-          <article class="catalog-card aspect-[5/3] min-h-[16rem] rounded-sm p-5 sm:p-6">
+          <article class="catalog-card aspect-[5/3] min-h-[18rem] rounded-sm p-5 sm:p-6">
             <div class="catalog-card-content flex h-full flex-col">
-              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 03 · SYSTEMS</p>
+              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 03 · SYSTEMS · in progress</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">Analytical Database Engine</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">Building a lightweight analytical database engine from scratch.</p>
               <div class="mt-auto flex flex-wrap gap-2 pt-4">
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">C++</span>
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">Database systems</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">C++</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Database systems</span>
               </div>
             </div>
           </article>
 
-          <article class="catalog-card aspect-[5/3] min-h-[16rem] rounded-sm p-5 sm:p-6">
+          <article class="catalog-card aspect-[5/3] min-h-[18rem] rounded-sm p-5 sm:p-6">
             <div class="catalog-card-content flex h-full flex-col">
-              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 04 · CREATIVE AI</p>
+              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 04 · CREATIVE AI · in progress</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">AI Tattoo Design</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">An AI-powered platform for exploring custom tattoo design ideas.</p>
               <div class="mt-auto flex flex-wrap gap-2 pt-4">
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">AI</span>
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">Design</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">AI</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Design</span>
               </div>
             </div>
           </article>
 
-          <article class="catalog-card aspect-[5/3] min-h-[16rem] rounded-sm p-5 sm:p-6">
+          <article class="catalog-card aspect-[5/3] min-h-[18rem] rounded-sm p-5 sm:p-6">
             <div class="catalog-card-content flex h-full flex-col">
-              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 05 · ENERGY</p>
+              <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 05 · ENERGY · in progress</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">Electricity Market Price Deviation</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">A prediction model for analyzing deviations in electricity market prices.</p>
               <div class="mt-auto flex flex-wrap gap-2 pt-4">
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">Streamlit</span>
-                <span class="rounded-full border border-navy/15 bg-white/75 px-2.5 py-1 font-mono text-[10px] text-navy">Forecasting</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Streamlit</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Forecasting</span>
               </div>
             </div>
           </article>
