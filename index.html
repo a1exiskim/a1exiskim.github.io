@@ -104,12 +104,8 @@
     }
 
     /* Individual spine angles matching the screenshot */
-    .spine-about {
-      transform: rotate(8.5deg) translateY(4px);
-      transform-origin: bottom center;
-    }
     .spine-about:hover {
-      transform: rotate(8.5deg) translateY(-16px);
+      transform: translateY(-16px);
     }
 
     .spine-experience {
@@ -133,12 +129,8 @@
       transform: translateY(-16px);
     }
 
-    .spine-photobook {
-      transform: rotate(-7.5deg) translateY(3px);
-      transform-origin: bottom center;
-    }
     .spine-photobook:hover {
-      transform: rotate(-7.5deg) translateY(-16px);
+      transform: translateY(-16px);
     }
 
     .spine-misc {
@@ -154,17 +146,9 @@
         transform: scaleX(1.06);
         transform-origin: center center;
       }
-      .spine-about {
-        transform: rotate(3deg);
-      }
-      .spine-about:hover {
-        transform: rotate(3deg) translateY(-10px);
-      }
-      .spine-photobook {
-        transform: rotate(-3deg);
-      }
+      .spine-about:hover,
       .spine-photobook:hover {
-        transform: rotate(-3deg) translateY(-10px);
+        transform: translateY(-10px);
       }
     }
 
@@ -198,12 +182,11 @@
     }
 
     .polaroid-card {
-      transform: rotate(var(--tilt, 0deg));
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .polaroid-card:hover {
-      transform: rotate(0deg) translateY(-5px);
+      transform: translateY(-5px);
       box-shadow: 0 18px 32px rgba(10, 34, 89, 0.14);
     }
 
@@ -457,11 +440,11 @@
               </li>
               <li class="flex items-start gap-3.5">
                 <span class="w-2 h-2 rounded-full bg-navy mt-2.5 shrink-0"></span>
-                <span>Interested in data-driven product building</span>
+                <span>Interested in data engineering, systems programming, and the intersection of the intersetion between the two. </span>
               </li>
               <li class="flex items-start gap-3.5">
                 <span class="w-2 h-2 rounded-full bg-navy mt-2.5 shrink-0"></span>
-                <span>Enjoy running with UW Engineers Can Run, lifting, reading, and cooking!</span>
+                <span>I also enjoy lifting, running, and reading!</span>
               </li>
               <li class="flex items-start gap-3.5">
                 <span class="w-2 h-2 rounded-full bg-navy mt-2.5 shrink-0"></span>
@@ -475,12 +458,17 @@
                 <div class="flex min-w-max items-end gap-1.5 border-b-[10px] border-[#B58A62] px-3 pb-0.5 pt-2 shadow-[0_5px_0_#8A6240]">
                   <span class="flex h-32 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#1D4ED8] px-1 text-white shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">Python</span></span>
                   <span class="flex h-28 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#E5A9F2] px-1 text-navy shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">Pandas</span></span>
-                  <span class="flex h-32 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#F4B942] px-1 text-navy shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">NumPy</span></span>
+                  <span class="flex h-32 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#02A4D3] px-1 text-white shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">NumPy</span></span>
                   <span class="flex h-[7.5rem] w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#287271] px-1 text-white shadow-md"><span class="vertical-spine-text text-[11px] font-bold tracking-wide">Matplotlib</span></span>
+                  <span class="flex h-[7.5rem] w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#CC5500] px-1 text-white shadow-md"><span class="vertical-spine-text text-[11px] font-bold tracking-wide">PySpark</span></span>
+                  <span class="flex h-28 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#353839] px-1 text-white shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">PyArrow</span></span>
+                  <span class="flex h-32 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#6699CC] px-1 text-white shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">C++</span></span>
+                  <span class="flex h-32 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#FF0000] px-1 text-navy shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">CMake</span></span>
                   <span class="flex h-28 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#0A2259] px-1 text-white shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">SQL</span></span>
-                  <span class="flex h-32 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#D97706] px-1 text-white shadow-md"><span class="vertical-spine-text text-[11px] font-bold tracking-wide">Power BI</span></span>
+                  <span class="flex h-32 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#F4B942] px-1 text-navy shadow-md"><span class="vertical-spine-text text-[11px] font-bold tracking-wide">Power BI</span></span>
                   <span class="flex h-[7.25rem] w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#708D81] px-1 text-white shadow-md"><span class="vertical-spine-text text-[10px] font-bold tracking-wide">Power Query</span></span>
-                  <span class="flex h-[7.75rem] w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#166534] px-1 text-white shadow-md"><span class="vertical-spine-text text-[10px] font-bold tracking-wide">Excel VBA</span></span>
+                  <span class="flex h-28 w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#IF5IFF] px-1 text-white shadow-md"><span class="vertical-spine-text text-xs font-bold tracking-wide">Power Automate</span></span>
+                  <span class="flex h-[7.75rem] w-10 items-center justify-center rounded-t-sm border-l-4 border-white/35 bg-[#166534] px-1 text-white shadow-md"><span class="vertical-spine-text text-[10px] font-bold tracking-wide">Excel</span></span>
                 </div>
               </div>
             </div>
@@ -491,7 +479,7 @@
             <div class="w-full max-w-[330px] aspect-[4/4.3] rounded-2xl overflow-hidden bg-slate-100 border border-gray-200 shadow-sm">
               <img
                 id="about-portrait-img"
-                src="./assets/2026.jpg"
+                src="./assets/pfp2026.jpeg"
                 alt="Alexis Kim"
                 class="w-full h-full object-cover object-center"
               />
@@ -512,19 +500,19 @@
         <div class="experience-timeline">
           <article class="experience-entry">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-navy">Sofina Foods</h3>
-              <span class="font-mono text-sm text-gray-500">2026</span>
+              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-navy">Procurement Intern</h3>
+              <span class="font-mono text-sm text-gray-500">May 2026 - Aug 2026</span>
             </div>
-            <p class="mt-1 text-sm font-medium text-gray-700">Procurement Analyst Co-op</p>
-            <p class="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed text-gray-600">Worked on process automation and inventory forecasting.</p>
+            <p class="mt-1 text-sm font-medium text-gray-700">Sofina Foods</p>
+            <p class="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed text-gray-600">Process automation and inventory forecasting.</p>
           </article>
 
           <article class="experience-entry">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-navy">University of Waterloo Library</h3>
-              <span class="font-mono text-sm text-gray-500">2027</span>
+              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-navy">Software Developer · Incoming W27</h3>
+              <span class="font-mono text-sm text-gray-500">Jan 2027 - Apr 2027</span>
             </div>
-            <p class="mt-1 text-sm font-medium text-gray-700">Software Developer · Incoming W27</p>
+            <p class="mt-1 text-sm font-medium text-gray-700">Statistics Canada</p>
           </article>
         </div>
       </section>
@@ -535,7 +523,7 @@
       <section id="section-projects" class="book-section hidden view-panel max-w-3xl mx-auto">
         <div class="mb-10">
           <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-[#111111]">projects</h2>
-          <p class="text-xs font-mono text-gray-400 mt-1">hover or tap a project to reveal stack &amp; overview</p>
+          <p class="text-xs font-mono text-gray-400 mt-1">hover over a project</p>
         </div>
 
         <div id="projects-list" class="hover-dim-list space-y-6 sm:space-y-7">
@@ -551,7 +539,7 @@
               <h3 class="text-xl sm:text-2xl font-normal tracking-tight text-[#111111]">
                 DataMap
               </h3>
-              <span class="font-mono text-base sm:text-lg text-[#555555] shrink-0">2026</span>
+              <span class="font-mono text-base sm:text-lg text-[#555555] shrink-0"></span>
             </div>
             <div class="dim-row-details">
               <div class="dim-row-details-inner">
@@ -573,7 +561,7 @@
               <h3 class="text-xl sm:text-2xl font-normal tracking-tight text-[#111111]">
                 Drug Vault
               </h3>
-              <span class="font-mono text-base sm:text-lg text-[#555555] shrink-0">2026</span>
+              <span class="font-mono text-base sm:text-lg text-[#555555] shrink-0"></span>
             </div>
             <div class="dim-row-details">
               <div class="dim-row-details-inner">
@@ -584,7 +572,7 @@
             </div>
           </article>
 
-          <!-- Project 3: Electricity Market Forecast Deviation -->
+          <!-- Currently Working On -->
           <article
             class="dim-row group cursor-pointer py-1"
             onmouseenter="activateDimRow(this)"
@@ -593,14 +581,14 @@
           >
             <div class="flex items-baseline justify-between gap-4">
               <h3 class="text-xl sm:text-2xl font-normal tracking-tight text-[#111111]">
-                Electricty Market Forecast Deviation
+                Currently Working On
               </h3>
-              <span class="font-mono text-base sm:text-lg text-[#555555] shrink-0">2026</span>
+              <span class="font-mono text-base sm:text-lg text-[#555555] shrink-0"></span>
             </div>
             <div class="dim-row-details">
               <div class="dim-row-details-inner">
                 <p class="text-sm sm:text-base text-[#555555] leading-relaxed">
-                  When do real-time prices deviate from day-ahead expectations and investigate whether these deviations can be predicted using historical data. <span class="underline decoration-gray-400 underline-offset-4">Streamlit</span>
+                  A lightweight analytical database engine built from scratch in C++, an AI tattoo design platform, and an electricity market price deviation prediction model.
                 </p>
               </div>
             </div>
@@ -638,8 +626,8 @@
               <span class="w-3 h-3 rounded-full bg-navy inline-block"></span>
               <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111111]">miscellaneous shelf</h2>
             </div>
-            <p class="text-sm italic text-gray-500 mt-1.5 underline decoration-amber-400 decoration-2 underline-offset-4">
-              think before you speak. read, watch &amp; eat well.
+            <p class="text-sm italic text-gray-500 mt-1.5">
+              read, watch &amp; eat well.
             </p>
           </div>
 
@@ -695,7 +683,7 @@
           </div>
 
           <p class="text-xs text-gray-400 mb-8">
-            Goodreads shelf export · classics, systems thinking &amp; fiction.
+            Books from my Goodreads shelves.
           </p>
 
           <!-- Book Covers Grid with Orange Star Ratings -->
@@ -782,7 +770,7 @@
               <span class="vertical-spine-text font-serif text-2xl font-bold tracking-wide">GITHUB</span>
             </span>
             <span class="mt-4 text-center">
-              <span class="block text-sm font-semibold text-navy">Code & projects ↗</span>
+              <span class="block text-sm font-semibold text-navy">Projects ↗</span>
               <span class="mt-1 block text-xs text-gray-500">github.com/a1exiskim</span>
             </span>
           </a>
@@ -792,7 +780,7 @@
               <span class="vertical-spine-text font-serif text-2xl font-bold tracking-wide">LINKEDIN</span>
             </span>
             <span class="mt-4 text-center">
-              <span class="block text-sm font-semibold text-navy">Professional profile ↗</span>
+              <span class="block text-sm font-semibold text-navy">Linkedin ↗</span>
               <span class="mt-1 block text-xs text-gray-500">linkedin.com/in/alexiskim121</span>
             </span>
           </a>
@@ -828,10 +816,10 @@
   </div>
 
 
-  <!-- =========================================================
-       APPLICATION LOGIC & DATA
-       ========================================================= -->
+  <!-- Goodreads shelf data and portfolio interactions -->
+  <script src="./data/goodreads.js"></script>
   <script>
+    const goodreadsBooks = window.goodreadsBooks || [];
     // ---------------------------------------------------------
     // 1. BOOKSHELF NAVIGATION STATE
     // ---------------------------------------------------------
@@ -967,7 +955,6 @@
       photoDump.forEach((item, idx) => {
         const card = document.createElement('div');
         card.className = 'polaroid-card group w-full max-w-[320px] cursor-pointer bg-white p-3 pb-4 shadow-[0_10px_24px_rgba(10,34,89,0.12)]';
-        card.style.setProperty('--tilt', `${idx % 2 === 0 ? '-2' : '2'}deg`);
         card.onclick = () => openLightbox(item);
 
         card.innerHTML = `
@@ -1000,81 +987,6 @@
     // ---------------------------------------------------------
     // 5. MISCELLANEOUS SHELF: GOODREADS, LETTERBOXD & BELI
     // ---------------------------------------------------------
-    const goodreadsBooks = [
-      {
-        title: '1984',
-        author: 'GEORGE ORWELL',
-        status: 'read',
-        rating: 5,
-        palette: 'from-[#D9381E] to-[#9E1B0E]',
-        accent: 'text-white',
-        tagline: 'Classic dystopian fiction',
-      },
-      {
-        title: 'Thinking in Systems',
-        author: 'DONELLA H. MEADOWS',
-        status: 'read',
-        rating: 5,
-        palette: 'from-[#F8FAFC] to-[#E2E8F0]',
-        accent: 'text-navy',
-        tagline: 'Feedback loops & system dynamics',
-      },
-      {
-        title: 'Norwegian Wood',
-        author: 'HARUKI MURAKAMI',
-        status: 'read',
-        rating: 4,
-        palette: 'from-[#14532D] to-[#064E3B]',
-        accent: 'text-rose-100',
-        tagline: 'Tokyo, memory & coming of age',
-      },
-      {
-        title: 'Braiding Sweetgrass',
-        author: 'ROBIN WALL KIMMERER',
-        status: 'read',
-        rating: 5,
-        palette: 'from-[#FEFCE8] to-[#ECFCCB]',
-        accent: 'text-emerald-900',
-        tagline: 'Indigenous wisdom & ecology',
-      },
-      {
-        title: 'The Brothers Karamazov',
-        author: 'FYODOR DOSTOEVSKY',
-        status: 'reading',
-        rating: 0,
-        palette: 'from-[#1E293B] to-[#0F172A]',
-        accent: 'text-amber-200',
-        tagline: 'Currently reading · Part II',
-      },
-      {
-        title: 'The Gene',
-        author: 'SIDDHARTHA MUKHERJEE',
-        status: 'reading',
-        rating: 0,
-        palette: 'from-[#0A2259] to-[#1D4ED8]',
-        accent: 'text-white',
-        tagline: 'Intimate history of genetics',
-      },
-      {
-        title: 'The Prize',
-        author: 'DANIEL YERGIN',
-        status: 'to-read',
-        rating: 0,
-        palette: 'from-[#78350F] to-[#451A03]',
-        accent: 'text-amber-100',
-        tagline: 'Epic quest for oil, money & power',
-      },
-      {
-        title: 'Crime and Punishment',
-        author: 'FYODOR DOSTOEVSKY',
-        status: 'to-read',
-        rating: 0,
-        palette: 'from-[#3F3F46] to-[#18181B]',
-        accent: 'text-stone-100',
-        tagline: 'Up next on the classics list',
-      },
-    ];
-
     const letterboxdFilms = [
       {
         title: 'Past Lives',
