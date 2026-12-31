@@ -1095,6 +1095,66 @@
       },
     ];
 
+    const openLibraryIsbnCache = new Map();
+    const openLibraryLookupQueue = [];
+    let activeOpenLibraryLookups = 0;
+
+    function lookupBookISBN(book) {
+      const directISBN = Array.isArray(book.isbn) ? book.isbn[0] : book.isbn;
+      if (directISBN) return Promise.resolve(directISBN);
+
+      const cacheKey = `${book.title}|${book.author}`.toLowerCase();
+      if (openLibraryIsbnCache.has(cacheKey)) return openLibraryIsbnCache.get(cacheKey);
+
+      const lookup = new Promise((resolve) => {
+        openLibraryLookupQueue.push(async () => {
+          try {
+            const params = new URLSearchParams({
+              title: book.title,
+              author: book.author,
+              fields: 'title,author_name,isbn',
+              limit: '5',
+            });
+            const response = await fetch(`https://openlibrary.org/search.json?${params}`);
+            if (!response.ok) throw new Error('Open Library search failed');
+
+            const { docs = [] } = await response.json();
+            const normalize = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+            const title = normalize(book.title);
+            const author = normalize(book.author);
+            const matchingBook = docs.find((entry) => {
+              const resultTitle = normalize(entry.title || '');
+              const titleMatches = resultTitle.includes(title) || title.includes(resultTitle);
+              const authorMatches = (entry.author_name || []).some((name) => {
+                const resultAuthor = normalize(name);
+                return resultAuthor.includes(author) || author.includes(resultAuthor);
+              });
+              return titleMatches && authorMatches;
+            }) || docs[0];
+            const isbnList = matchingBook?.isbn || [];
+            resolve(isbnList.find((isbn) => isbn.startsWith('978')) || isbnList[0] || null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+        processOpenLibraryQueue();
+      });
+
+      openLibraryIsbnCache.set(cacheKey, lookup);
+      return lookup;
+    }
+
+    function processOpenLibraryQueue() {
+      while (activeOpenLibraryLookups < 3 && openLibraryLookupQueue.length) {
+        const task = openLibraryLookupQueue.shift();
+        activeOpenLibraryLookups += 1;
+        task().finally(() => {
+          activeOpenLibraryLookups -= 1;
+          processOpenLibraryQueue();
+        });
+      }
+    }
+
     function renderGoodreads(filter = 'read') {
       const grid = document.getElementById('goodreads-grid');
       grid.innerHTML = '';
@@ -1113,7 +1173,7 @@
         const card = document.createElement('div');
         card.className = 'group flex flex-col items-center';
         card.innerHTML = `
-          <div class="w-full aspect-[2/3] rounded-[4px] bg-gradient-to-br ${book.palette} ${book.accent} p-4 sm:p-5 shadow-md group-hover:-translate-y-1.5 group-hover:shadow-xl transition-all duration-300 flex flex-col justify-between border border-black/5">
+          <div class="relative w-full aspect-[2/3] overflow-hidden rounded-[4px] border border-black/5 bg-gradient-to-br ${book.palette} ${book.accent} p-4 sm:p-5 shadow-md group-hover:-translate-y-1.5 group-hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
             <span class="font-mono text-[9px] sm:text-[10px] tracking-widest uppercase opacity-80">${book.author}</span>
             <div>
               <h4 class="font-serif font-bold text-base sm:text-lg leading-snug">${book.title}</h4>
@@ -1122,7 +1182,22 @@
           </div>
           ${starsHtml}
         `;
+
+        const cover = card.firstElementChild;
+        const coverImage = document.createElement('img');
+        coverImage.className = 'absolute inset-0 hidden h-full w-full object-cover';
+        coverImage.alt = `${book.title} cover`;
+        coverImage.loading = 'lazy';
+        coverImage.addEventListener('load', () => coverImage.classList.remove('hidden'), { once: true });
+        coverImage.addEventListener('error', () => coverImage.remove(), { once: true });
+        cover.appendChild(coverImage);
         grid.appendChild(card);
+
+        lookupBookISBN(book).then((isbn) => {
+          if (isbn && cover.isConnected) {
+            coverImage.src = `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(isbn)}-L.jpg?default=false`;
+          }
+        });
       });
     }
 
