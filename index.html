@@ -191,8 +191,8 @@
         rgba(10, 34, 89, 0.07) 31px
       );
       background-position: 0 48px;
-      border: 1px solid rgba(10, 34, 89, 0.13);
-      box-shadow: 0 8px 20px rgba(10, 34, 89, 0.07);
+      border: 1px solid rgba(10, 34, 89, 0.2);
+      box-shadow: 2px 3px 0 rgba(10, 34, 89, 0.1), 0 8px 20px rgba(10, 34, 89, 0.06);
     }
 
     .catalog-card::before {
@@ -210,6 +210,19 @@
       z-index: 1;
       min-height: 15rem;
       padding-left: 1.5rem;
+    }
+
+    .project-catalog-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .project-catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+      }
     }
 
     .polaroid-card {
@@ -527,15 +540,16 @@
           <p class="mt-3 text-sm text-gray-500">A few things I’ve been building</p>
         </div>
 
-        <div id="projects-list" class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div id="projects-list" class="project-catalog-grid">
           <article class="catalog-card aspect-[5/3] min-h-[18rem] rounded-sm p-5 sm:p-6">
             <div class="catalog-card-content flex h-full flex-col">
               <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 01 · DATA</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">DataMap</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">A platform for exploring datasets, visualizing their structure, and managing metadata across data sources.</p>
-              <div class="mt-auto flex flex-wrap gap-2 pt-4">
-                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Data visualization</span>
-                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Metadata</span>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">PySpark</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">PyArrow</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">PostgreSQL</span>
               </div>
             </div>
           </article>
@@ -545,9 +559,10 @@
               <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 02 · HEALTH</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">Drug Vault</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">A pharmaceutical data dashboard powered by the OpenFDA API.</p>
-              <div class="mt-auto flex flex-wrap gap-2 pt-4">
+              <div class="mt-4 flex flex-wrap gap-2">
                 <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">OpenFDA API</span>
-                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Data dashboard</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">FastAPI</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">PostgreSQL</span>
               </div>
             </div>
           </article>
@@ -557,9 +572,9 @@
               <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 03 · SYSTEMS · in progress</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">Analytical Database Engine</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">Building a lightweight analytical database engine from scratch.</p>
-              <div class="mt-auto flex flex-wrap gap-2 pt-4">
+              <div class="mt-4 flex flex-wrap gap-2">
                 <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">C++</span>
-                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Database systems</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">CMake</span>
               </div>
             </div>
           </article>
@@ -567,11 +582,11 @@
           <article class="catalog-card aspect-[5/3] min-h-[18rem] rounded-sm p-5 sm:p-6">
             <div class="catalog-card-content flex h-full flex-col">
               <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 04 · CREATIVE AI · in progress</p>
-              <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">AI Tattoo Design</h3>
+              <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">Ink Labs</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">An AI-powered platform for exploring custom tattoo design ideas.</p>
-              <div class="mt-auto flex flex-wrap gap-2 pt-4">
-                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">AI</span>
-                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Design</span>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">AI Image Generation</span>
+                <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">FastAPI</span>
               </div>
             </div>
           </article>
@@ -581,7 +596,7 @@
               <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-navy/60">PROJECT 05 · ENERGY · in progress</p>
               <h3 class="mt-4 font-serif text-xl font-bold leading-tight text-navy sm:text-2xl">Electricity Market Price Deviation</h3>
               <p class="mt-2 text-sm leading-relaxed text-gray-700">A prediction model for analyzing deviations in electricity market prices.</p>
-              <div class="mt-auto flex flex-wrap gap-2 pt-4">
+              <div class="mt-4 flex flex-wrap gap-2">
                 <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Streamlit</span>
                 <span class="rounded-full border border-navy bg-navy px-2.5 py-1 font-mono text-[10px] text-white">Forecasting</span>
               </div>
